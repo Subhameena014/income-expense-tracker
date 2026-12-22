@@ -1,0 +1,938 @@
+
+/* ===================================
+   1. GENERAL STYLING
+=================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(173, 210, 185, 0.35),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(205, 222, 191, 0.4),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #f5f7ef,
+            #e8f0e8
+        );
+
+    color: #34463b;
+    line-height: 1.5;
+
+    min-height: 100vh;
+
+    transition: background 0.3s, color 0.3s;
+}
+
+
+/* ===================================
+   2. HEADER
+=================================== */
+
+header {
+    background: linear-gradient(
+        120deg,
+        #174b3c,
+        #36745a
+    );
+
+    color: white;
+    text-align: center;
+    padding: 38px 15px;
+
+    border-bottom: 4px solid #b6cda8;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+header p {
+    font-size: 15px;
+    color: #e2eee5;
+}
+
+
+/* Dark mode button */
+
+#theme-toggle {
+    margin-top: 18px;
+
+    background-color: #f3f5ed;
+    color: #245b4b;
+
+    border: 1px solid #dce8dc;
+    border-radius: 25px;
+
+    padding: 11px 22px;
+
+    font-weight: bold;
+}
+
+#theme-toggle:hover {
+    background-color: #dcebdc;
+}
+
+
+/* ===================================
+   3. MAIN CONTAINER
+=================================== */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+
+    margin: 35px auto;
+}
+
+
+/* ===================================
+   4. SUMMARY CARDS
+=================================== */
+
+.summary {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+
+    margin-bottom: 30px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.92);
+
+    padding: 30px 20px;
+
+    border-radius: 14px;
+
+    text-align: center;
+
+    border: 1px solid #e5ece3;
+
+    box-shadow:
+        0 5px 20px rgba(37, 75, 55, 0.08);
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 10px 25px rgba(37, 75, 55, 0.13);
+}
+
+.card h3 {
+    margin-bottom: 14px;
+
+    font-size: 17px;
+
+    color: #52685a;
+}
+
+.card p {
+    font-size: 27px;
+
+    font-weight: bold;
+}
+
+.income-card p {
+    color: #26845b;
+}
+
+.expense-card p {
+    color: #d45d5d;
+}
+
+.balance-card p {
+    color: #245b4b;
+}
+
+
+/* ===================================
+   5. FORM AND HISTORY SECTIONS
+=================================== */
+
+.form-section,
+.history-section {
+    background-color: rgba(255, 255, 255, 0.95);
+
+    padding: 28px;
+
+    border-radius: 14px;
+
+    margin-bottom: 28px;
+
+    border: 1px solid #e5ece3;
+
+    box-shadow:
+        0 5px 20px rgba(37, 75, 55, 0.07);
+}
+
+h2 {
+    margin-bottom: 22px;
+
+    color: #245b4b;
+
+    font-size: 23px;
+}
+
+
+/* ===================================
+   6. TRANSACTION FORM
+=================================== */
+
+#transaction-form {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.form-group label,
+.filter-section label {
+    margin-bottom: 9px;
+
+    font-weight: bold;
+
+    color: #43594a;
+}
+
+input,
+select {
+    width: 100%;
+
+    padding: 13px;
+
+    border: 1px solid #d5dfd5;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    background-color: #fbfcf9;
+
+    color: #34463b;
+
+    transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+
+    border-color: #36745a;
+
+    box-shadow: 0 0 0 3px rgba(54, 116, 90, 0.12);
+}
+
+
+/* ===================================
+   7. BUTTONS
+=================================== */
+
+button {
+    background-color: #245b4b;
+
+    color: white;
+
+    padding: 12px 20px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    transition:
+        background-color 0.3s,
+        transform 0.2s;
+}
+
+button:hover {
+    background-color: #174234;
+
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 3px solid #80b7a3;
+
+    outline-offset: 3px;
+}
+
+.form-buttons {
+    display: flex;
+
+    gap: 12px;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+}
+
+#cancel-btn {
+    background-color: #78877d;
+}
+
+#cancel-btn:hover {
+    background-color: #5c6b61;
+}
+
+#transaction-form [hidden] {
+    display: none;
+}
+
+
+/* ===================================
+   8. ERROR MESSAGE
+=================================== */
+
+#error-message {
+    color: #d13e3e;
+
+    font-size: 14px;
+
+    grid-column: 1 / -1;
+}
+
+
+/* ===================================
+   9. FILTER AND EXPORT
+=================================== */
+
+.history-controls {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+    flex-wrap: wrap;
+}
+
+.filter-section {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 250px;
+}
+
+#export-btn {
+    background-color: #36745a;
+}
+
+#export-btn:hover {
+    background-color: #245b4b;
+}
+
+
+/* ===================================
+   10. TRANSACTION HISTORY
+=================================== */
+
+.transaction-item {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 18px 15px;
+
+    border-bottom: 1px solid #e7ede6;
+
+    transition: background-color 0.2s;
+}
+
+.transaction-item:hover {
+    background-color: #f6f9f4;
+}
+
+.transaction-details h3 {
+    font-size: 16px;
+
+    margin-bottom: 5px;
+
+    color: #34463b;
+}
+
+.transaction-details p {
+    font-size: 13px;
+
+    color: #829087;
+
+    margin-top: 4px;
+}
+
+.transaction-right {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+.transaction-amount {
+    font-weight: bold;
+
+    font-size: 16px;
+}
+
+.income-text {
+    color: #26845b;
+}
+
+.expense-text {
+    color: #d45d5d;
+}
+
+
+/* Edit Button */
+
+.edit-btn {
+    background-color: #c69b42;
+
+    padding: 9px 13px;
+
+    font-size: 13px;
+}
+
+.edit-btn:hover {
+    background-color: #a77c28;
+}
+
+
+/* Delete Button */
+
+.delete-btn {
+    background-color: #d45d5d;
+
+    padding: 9px 13px;
+
+    font-size: 13px;
+}
+
+.delete-btn:hover {
+    background-color: #b83f3f;
+}
+
+
+/* Empty Message */
+
+#empty-message {
+    text-align: center;
+
+    padding: 30px;
+
+    color: #849187;
+}
+
+
+/* ===================================
+   11. FOOTER
+=================================== */
+
+footer {
+    text-align: center;
+
+    background: linear-gradient(
+        120deg,
+        #174b3c,
+        #36745a
+    );
+
+    color: white;
+
+    padding: 22px;
+
+    font-size: 14px;
+
+    margin-top: 35px;
+}
+
+
+/* ===================================
+   12. DARK MODE
+=================================== */
+
+body.dark-mode {
+    background:
+        radial-gradient(
+            circle at 10% 15%,
+            rgba(49, 90, 69, 0.25),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #17231d,
+            #202e26
+        );
+
+    color: #edf3ed;
+}
+
+
+/* Dark mode header */
+
+body.dark-mode header {
+    background: linear-gradient(
+        120deg,
+        #101e17,
+        #264c37
+    );
+
+    border-bottom-color: #52785c;
+}
+
+
+/* Dark mode cards */
+
+body.dark-mode .card,
+body.dark-mode .form-section,
+body.dark-mode .history-section {
+    background-color: #29382f;
+
+    color: #edf3ed;
+
+    border-color: #3c5142;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .card h3 {
+    color: #c2d3c5;
+}
+
+body.dark-mode .card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode h2 {
+    color: #9bc9a7;
+}
+
+body.dark-mode .balance-card p {
+    color: #9bc9a7;
+}
+
+
+/* Dark mode form */
+
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #35453b;
+
+    color: white;
+
+    border-color: #526958;
+}
+
+body.dark-mode input::placeholder {
+    color: #b4c2b7;
+}
+
+body.dark-mode .form-group label,
+body.dark-mode .filter-section label {
+    color: #d3e0d5;
+}
+
+
+/* Dark mode transaction list */
+
+body.dark-mode .transaction-item {
+    border-color: #435749;
+}
+
+body.dark-mode .transaction-item:hover {
+    background-color: #324339;
+}
+
+body.dark-mode .transaction-details h3 {
+    color: #f0f4ef;
+}
+
+body.dark-mode .transaction-details p {
+    color: #b7c5ba;
+}
+
+body.dark-mode #empty-message {
+    color: #b7c5ba;
+}
+
+
+/* Dark mode theme button */
+
+body.dark-mode #theme-toggle {
+    background-color: #dce8dc;
+
+    color: #1b3527;
+}
+
+
+/* ===================================
+   13. TABLET RESPONSIVE DESIGN
+=================================== */
+
+@media (max-width: 768px) {
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #transaction-form {
+        grid-template-columns: 1fr;
+    }
+
+    .history-controls {
+        align-items: stretch;
+    }
+
+    .filter-section {
+        width: 100%;
+    }
+
+}
+
+
+/* ===================================
+   14. MOBILE RESPONSIVE DESIGN
+=================================== */
+
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    header {
+        padding: 28px 12px;
+    }
+
+    .container {
+        width: 94%;
+
+
+        margin: 20px auto;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+
+        gap: 15px;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .card p {
+        font-size: 24px;
+    }
+
+    .form-section,
+    .history-section {
+        padding: 18px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .transaction-item {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .transaction-right {
+        width: 100%;
+
+        justify-content: space-between;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+
+    #export-btn {
+        width: 100%;
+    }
+
+}
+
+/* ===================================
+   15. CATEGORY-WISE EXPENSE CHART
+=================================== */
+
+.chart-section {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+    border: 1px solid #e5ece3;
+    box-shadow: 0 5px 20px rgba(37, 75, 55, 0.07);
+}
+
+.chart-description {
+    color: #829087;
+    font-size: 14px;
+    margin-top: -12px;
+    margin-bottom: 25px;
+}
+
+.chart-row {
+    margin-bottom: 22px;
+}
+
+.chart-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+.chart-category {
+    font-weight: bold;
+    color: #43594a;
+}
+
+.chart-amount {
+    color: #26845b;
+    font-weight: bold;
+}
+
+.chart-track {
+    width: 100%;
+    height: 13px;
+    background-color: #e7ede6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #36745a, #9bc9a7);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#chart-empty {
+    text-align: center;
+    color: #829087;
+    padding: 25px 10px;
+}
+
+
+/* DARK MODE CHART */
+
+body.dark-mode .chart-section {
+    background-color: #29382f;
+    color: #edf3ed;
+    border-color: #3c5142;
+}
+
+body.dark-mode .chart-description,
+body.dark-mode #chart-empty {
+    color: #b7c5ba;
+}
+
+body.dark-mode .chart-category {
+    color: #d3e0d5;
+}
+
+body.dark-mode .chart-track {
+    background-color: #435749;
+}
+
+body.dark-mode .chart-fill {
+    background: linear-gradient(90deg, #52785c, #9bc9a7);
+}
+
+
+/* MOBILE CHART */
+
+@media (max-width: 480px) {
+
+    .chart-section {
+        padding: 18px;
+    }
+
+    .chart-info {
+        font-size: 13px;
+    }
+}
+
+/* ===================================
+   16. CURRENCY CONVERTER
+=================================== */
+
+.currency-section {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+    border: 1px solid #e5ece3;
+    box-shadow: 0 5px 20px rgba(37, 75, 55, 0.07);
+}
+
+.currency-description {
+    color: #829087;
+    margin-top: -12px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.currency-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: center;
+}
+
+.currency-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.currency-group label {
+    font-weight: bold;
+    color: #43594a;
+}
+
+.converted-result {
+    background: #edf4ed;
+    border: 1px solid #dce9dc;
+    padding: 22px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.converted-result p {
+    color: #627568;
+    font-size: 13px;
+}
+
+.converted-result h3 {
+    color: #26845b;
+    font-size: 27px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+#exchange-rate {
+    margin-top: 8px;
+}
+
+#currency-error {
+    color: #d13e3e;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.api-credit {
+    font-size: 12px;
+    color: #829087;
+    margin-top: 18px;
+}
+
+.api-credit a {
+    color: #36745a;
+}
+
+/* Dark mode */
+
+body.dark-mode .currency-section {
+    background: #29382f;
+    border-color: #3c5142;
+}
+
+body.dark-mode .currency-description,
+body.dark-mode .api-credit {
+    color: #b7c5ba;
+}
+
+body.dark-mode .currency-group label {
+    color: #d3e0d5;
+}
+
+body.dark-mode .converted-result {
+    background: #35453b;
+    border-color: #526958;
+}
+
+body.dark-mode .converted-result p {
+    color: #c2d3c5;
+}
+
+body.dark-mode .converted-result h3 {
+    color: #9bc9a7;
+}
+
+body.dark-mode .api-credit a {
+    color: #9bc9a7;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .currency-section {
+        padding: 18px;
+    }
+
+    .currency-content {
+        grid-template-columns: 1fr;
+    }
+
+    .converted-result h3 {
+        font-size: 23px;
+    }
+}
